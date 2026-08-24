@@ -1,0 +1,28 @@
+# MPLAB generated files
+**/build/
+**/dist/
+**/nbproject/private/
+*.p1
+*.i
+*.d
+*.o
+*.elf
+*.map
+*.lst
+*.hxl
+*.sdb
+*.sym
+*.cmf
+*.mum
+*.rlf
+
+# Proteus backups / workspace
+**/Project Backups/
+*.workspace
+*.pdsprj.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
