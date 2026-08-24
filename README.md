@@ -1,111 +1,140 @@
 # PIC18F4580 Cooking Safety Alarm System
 
 <p align="center">
-  <img src="assets/project-header.png" alt="PIC18F4580 Cooking Safety Alarm System" width="100%">
+  <img src="assets/project-header.svg" alt="PIC18F4580 Cooking Safety Alarm System" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PIC18F4580-Microcontroller-blue" alt="PIC18F4580">
-  <img src="https://img.shields.io/badge/Embedded%20C-XC8-green" alt="Embedded C / XC8">
-  <img src="https://img.shields.io/badge/MPLAB%20X-IDE-blueviolet" alt="MPLAB X">
-  <img src="https://img.shields.io/badge/Proteus-8-orange" alt="Proteus 8">
-  <img src="https://img.shields.io/badge/Course-EE366-lightgrey" alt="EE366">
+  <img src="https://img.shields.io/badge/PIC18F4580-Microcontroller-0b7285" alt="PIC18F4580">
+  <img src="https://img.shields.io/badge/Embedded%20C-XC8-198754" alt="Embedded C / XC8">
+  <img src="https://img.shields.io/badge/MPLAB%20X-IDE-6f42c1" alt="MPLAB X">
+  <img src="https://img.shields.io/badge/Proteus-8-f59f00" alt="Proteus 8">
+  <img src="https://img.shields.io/badge/ADC-10--bit-0d6efd" alt="10-bit ADC">
+  <img src="https://img.shields.io/badge/License-Educational-6c757d" alt="Educational">
 </p>
 
-Embedded safety-monitoring system built around the **PIC18F4580** microcontroller. The project continuously reads temperature and gas sensor inputs through the MCU ADC, displays live readings on a **16×2 LCD**, and drives **LED/buzzer** alarm outputs according to the implemented threshold logic.
+> **EE366 — Microprocessors and Microcontrollers** · King Abdulaziz University · Electrical & Computer Engineering
 
-> **Course:** EE366 — Microprocessors and Microcontrollers  
-> **Institution:** King Abdulaziz University  
-> **Department:** Electrical & Computer Engineering
+A PIC18F4580-based embedded monitoring system for a cooking-safety scenario. The firmware acquires analog temperature and gas-sensor signals through the MCU ADC, presents live readings on a 16×2 LCD, and controls visual/audible alarm outputs according to the implemented control logic.
 
-## System Overview
+---
+
+## What This Project Demonstrates
+
+This is a practical **microcontroller + Embedded C** project rather than a software-only simulation. It brings together the complete embedded loop:
 
 ```text
-LM35 Temperature Sensor ──┐
-                          ├──> PIC18F4580 ADC ──> Decision Logic ──> LED / Buzzer
-Analog Gas Sensor ────────┘             │
-                                        └──────────> 16×2 LCD
+Analog Sensors
+     │
+     ▼
+PIC18F4580 ADC
+     │
+     ▼
+Sensor Processing
+     │
+     ├──────────────► 16×2 LCD
+     │
+     ▼
+Alarm Decision
+     │
+     ├──────────────► LED
+     └──────────────► Buzzer
 ```
 
-### Hardware Components
+### Core Features
 
-| Component | Role |
-|---|---|
-| PIC18F4580 | Main microcontroller |
-| LM35 | Temperature sensing |
-| Analog gas sensor | Gas-level sensing |
-| 16×2 LCD (HD44780) | Real-time readings |
-| LED | Visual alarm indicator |
-| Buzzer | Audible alarm indicator |
-| Potentiometer(s) | Sensor/LCD adjustment in the simulation |
+- PIC18F4580 microcontroller firmware
+- XC8 Embedded C implementation
+- Analog-to-digital conversion for sensor inputs
+- LM35 temperature sensing
+- Analog gas-sensor input
+- 16×2 LCD in 4-bit interface mode
+- LED visual alarm
+- Buzzer audible alarm
+- Proteus 8 simulation
+- Physical breadboard prototype
+- Reproducible firmware HEX output
 
-### Pin Mapping
+## Hardware & Pin Mapping
 
-| Function | PIC18F4580 Connection |
-|---|---|
-| LM35 temperature | RA0 / AN0 |
-| Gas sensor | RA1 / AN1 |
-| LCD RS | RB0 |
-| LCD EN | RB1 |
-| LCD data D4–D7 | RB4–RB7 |
-| LED | RD0 |
-| Buzzer | RD1 |
+| Device / Function | PIC18F4580 Pin | Purpose |
+|---|---|---|
+| LM35 temperature | `RA0 / AN0` | Analog temperature input |
+| Gas sensor | `RA1 / AN1` | Analog gas input |
+| LCD RS | `RB0` | LCD register select |
+| LCD EN | `RB1` | LCD enable |
+| LCD D4–D7 | `RB4–RB7` | 4-bit LCD data bus |
+| Alarm LED | `RD0` | Visual indication |
+| Buzzer | `RD1` | Audible indication |
 
-## Firmware Concepts
+## Firmware
 
-- Embedded C with Microchip **XC8**
-- PIC18F4580 ADC configuration and analog input acquisition
-- LCD operation in 4-bit mode
-- GPIO configuration using TRIS/LAT registers
-- Continuous monitoring loop
-- Threshold-based alarm control
-- Real-time sensor display
+The firmware is organized around the typical bare-metal PIC workflow:
 
-The source code in this repository is the project code provided for the course. The behavior shown in the Proteus screenshots and the hardware photos is preserved exactly as supplied.
+1. Configure oscillator and MCU configuration bits.
+2. Configure analog inputs and GPIO directions.
+3. Initialize the LCD interface.
+4. Read the temperature and gas channels through the ADC.
+5. Convert/display the sensor readings.
+6. Apply the implemented threshold logic.
+7. Drive the LED and buzzer outputs.
+8. Repeat continuously with the project delay interval.
 
-## Proteus Simulation
+### Technologies
 
-The original Proteus project is preserved under `proteus/`. The two reference states below are the exact screenshots supplied for the project; they are intentionally not edited.
+`C` · `XC8` · `PIC18F4580` · `MPLAB X IDE` · `ADC` · `GPIO` · `LCD 16×2` · `Proteus 8`
 
-### Normal Condition — Alarm OFF
+## Proteus Verification
+
+The project includes two reference simulation states. **These screenshots are the original project evidence and should be kept visually unchanged.**
+
+### Normal State — Alarm OFF
+
+The normal simulation state shows the system monitoring the sensors while the alarm outputs remain inactive.
 
 ![Proteus normal condition](assets/proteus-normal.png)
 
-### Unsafe Condition — Alarm ON
+### Unsafe State — Alarm ON
+
+The alarm-state simulation shows the threshold condition and the corresponding LED/buzzer response.
 
 ![Proteus alarm condition](assets/proteus-alarm.png)
 
-## System Logic
+## Control Flow
 
-![Program flowchart](assets/flowchart.png)
+The original project flowchart is retained as supplied.
 
-The flowchart is preserved exactly as provided.
+<p align="center">
+  <img src="assets/flowchart.png" alt="PIC18F4580 system flowchart" width="620">
+</p>
 
-## Hardware Prototype
+## Physical Prototype
 
-The following photographs are the original project setup images supplied with the project. No retouching or reconstruction has been applied.
+The project was also implemented on a breadboard. **The following photos are the original project photos and are not retouched or reconstructed.**
 
-### Hardware Setup
-
-![Hardware setup](assets/hardware-setup-1.jpg)
-
-### Additional Hardware View
-
-![Additional hardware view](assets/hardware-setup-2.jpg)
+<table>
+<tr>
+<td width="50%"><img src="assets/hardware-setup-1.jpg" alt="Physical prototype view 1"></td>
+<td width="50%"><img src="assets/hardware-setup-2.jpg" alt="Physical prototype view 2"></td>
+</tr>
+</table>
 
 ## Project Structure
 
 ```text
 pic18f4580-cooking-safety-alarm/
+│
 ├── README.md
 ├── .gitignore
+│
 ├── assets/
-│   ├── project-header.png
-│   ├── flowchart.png
+│   ├── project-header.svg
 │   ├── proteus-normal.png
 │   ├── proteus-alarm.png
+│   ├── flowchart.png
 │   ├── hardware-setup-1.jpg
 │   └── hardware-setup-2.jpg
+│
 ├── firmware/
 │   ├── proj1.X/
 │   │   ├── mainc.c
@@ -114,45 +143,56 @@ pic18f4580-cooking-safety-alarm/
 │   │   └── nbproject/
 │   └── hex/
 │       └── proj1.X.production.hex
+│
 ├── proteus/
 │   └── Project366.pdsprj
+│
 └── docs/
     └── Cooking Safety Alarm System Project.docx
 ```
 
-## How to Use
+## Run the Project
 
-### MPLAB X IDE
+### MPLAB X
 
-1. Open the `firmware/proj1.X/` project in **MPLAB X IDE**.
-2. Build the project with the configured **XC8** compiler/toolchain.
-3. Use the generated firmware image in `firmware/hex/` for simulation/programming as appropriate.
+1. Open `firmware/proj1.X/` in MPLAB X IDE.
+2. Select the XC8 toolchain configured for the project.
+3. Build the project.
+4. The compiled HEX can be used for the Proteus simulation or compatible PIC programming workflow.
 
-### Proteus 8
+### Proteus
 
-1. Open `proteus/Project366.pdsprj` in **Proteus 8 Professional**.
-2. Use the supplied HEX image when the simulation requires the compiled firmware.
-3. Use the original project screenshots above as the reference for the documented OFF/ON states.
+1. Open `proteus/Project366.pdsprj` with Proteus 8 Professional.
+2. Load the supplied firmware HEX if Proteus requests the program file.
+3. Run the simulation and adjust the sensor inputs to reproduce the documented operating states.
 
 ## Documentation
 
-The original course report is stored in `docs/` **without modification**. It contains the project description, objectives, firmware logic, Proteus simulation discussion, hardware-implementation section, conclusion, and references.
+The original course report is kept as a project artifact. It documents the project motivation, objectives, hardware/software implementation, Proteus verification, and conclusions.
 
-## Repository Scope
+**The report itself is intentionally not rewritten as part of this GitHub presentation.**
 
-This repository is a cleaned presentation of the original course project while preserving the actual technical artifacts:
+## Repository Hygiene
 
-- Original XC8 C source
-- Original MPLAB X project configuration needed to reopen the firmware project
-- Original Proteus schematic/project
-- Generated HEX firmware image
-- Original report
-- Original Proteus screenshots
-- Original hardware photographs
-- Project flowchart
+The repository is intended to contain engineering artifacts that are useful to another developer or reviewer:
 
-Generated compiler output, machine-specific private IDE metadata, Proteus backup files, and temporary workspace files are intentionally excluded from version control.
+- source firmware
+- MPLAB X project files required to reopen the project
+- compiled HEX firmware
+- Proteus project
+- original simulation evidence
+- original hardware photographs
+- original course report
+- project flowchart
 
-## Important
+Temporary compiler output, IDE-private state, backups, and generated workspace artifacts are excluded through `.gitignore`.
 
-This project is an **educational embedded-systems project**. The demonstrated alarm system should not be treated as a certified safety device or relied upon as the sole protection against fire, gas leakage, or other hazards.
+## Safety Note
+
+This project is an **educational prototype and simulation**, not a certified safety device. It must not be used as the sole protection against fire, gas leakage, or other hazardous conditions.
+
+---
+
+<p align="center">
+  <sub>Embedded Systems · Microcontrollers · Firmware · Electrical & Computer Engineering</sub>
+</p>
